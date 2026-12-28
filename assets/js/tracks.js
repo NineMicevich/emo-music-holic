@@ -27,8 +27,8 @@
   const tagSel = $('#tag');
   const eraSel = $('#era');
   const sortSel = $('#sort');
-  const editChk = $('#edit');
-  const fitChk = $('#fit');
+  const editBtn = $('#edit');
+  const fitBtn = $('#fit');
 
   const withTracks = [...data.artists].filter((a) => a.trackCount > 0)
     .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
@@ -54,8 +54,12 @@
   tagSel.value = state.tag;
   eraSel.value = state.era;
   sortSel.value = state.sort;
-  editChk.checked = state.edit;
-  fitChk.checked = state.fit;
+  const setChip = (btn, on) => {
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+  };
+  setChip(editBtn, state.edit);
+  setChip(fitBtn, state.fit);
 
   function filtered() {
     const q = state.q.trim().toLowerCase();
@@ -91,17 +95,13 @@
   let openPos = null;
 
   function detailHtml(t) {
-    const urls = searchUrls(t);
-    const links = Object.entries(urls).map(([name, url]) =>
-      `<a class="btn btn-quiet" href="${url}" target="_blank" rel="noopener">Найти на ${esc(name)}</a>`).join('');
     const embed = t.links && t.links.yandex
       ? `<div class="embed-slot"><iframe src="${esc(t.links.yandex)}" height="120" loading="lazy" title="Плеер: ${esc(t.title)}"></iframe></div>`
       : '';
     const variant = t.variantOf
       ? `<span class="hint">Версия трека с позиции ${t.variantOf} — оригинал в каталоге выше</span>`
       : (t.hasVariant ? '<span class="hint">У этого трека есть версия в каталоге — ищите по названию</span>' : '');
-    const note = '<span class="hint">Прямой плеер появится, когда ID трека добавят в links.json. Пока — поиск на сервисах</span>';
-    return links + embed + variant + (embed ? '' : note);
+    return embed + variant;
   }
 
   function render() {
@@ -120,12 +120,19 @@
         (t.hasVariant || t.variantOf) ? '<span class="badge">варианты</span>' : '',
         t.artists.length > 1 ? '<span class="badge">фит</span>' : ''
       ].join('');
+      const urls = searchUrls(t);
+      const links = Object.entries(urls).map(([name, url]) =>
+        `<a class="svc" href="${url}" target="_blank" rel="noopener">${esc(name)}</a>`).join('');
       return `<div class="track-row" data-pos="${t.pos}">
-        <button class="track-main" aria-expanded="false">
+        <div class="track-main" role="button" tabindex="0" aria-expanded="false">
           <span class="track-pos">${t.pos}</span>
-          <span><span class="track-title">${esc(t.title)}</span><br><span class="track-artists">${esc(t.artists.join(', '))}</span></span>
+          <span class="track-mid">
+            <span class="track-title">${esc(t.title)}</span>
+            <span class="track-artists">${esc(t.artists.join(', '))}</span>
+          </span>
+          <span class="track-links">${links}</span>
           <span class="track-badges">${badges}</span>
-        </button>
+        </div>
         <div class="track-detail" hidden></div>
       </div>`;
     }).join('');
@@ -135,20 +142,26 @@
     $('#next').disabled = state.page >= pages;
     $('#page-info').textContent = `${(state.page - 1) * PAGE + 1}–${Math.min(state.page * PAGE, list.length)} из ${list.length}`;
 
-    document.querySelectorAll('.track-main').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const row = btn.closest('.track-row');
+    document.querySelectorAll('.track-main').forEach((el) => {
+      const toggle = (e) => {
+        if (e.target.closest('a')) return; /* клик по кнопке поиска — не раскрытие */
+        const row = el.closest('.track-row');
         const pos = +row.dataset.pos;
         const detail = row.querySelector('.track-detail');
         const wasOpen = openPos === pos;
         document.querySelectorAll('.track-detail').forEach((d) => { d.hidden = true; d.innerHTML = ''; });
-        document.querySelectorAll('.track-main').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+        document.querySelectorAll('.track-main').forEach((b) => { b.setAttribute('aria-expanded', 'false'); b.closest('.track-row').classList.remove('open'); });
         if (wasOpen) { openPos = null; return; }
         const t = data.tracks.find((x) => x.pos === pos);
         detail.innerHTML = detailHtml(t);
         detail.hidden = false;
-        btn.setAttribute('aria-expanded', 'true');
+        row.classList.add('open');
+        el.setAttribute('aria-expanded', 'true');
         openPos = pos;
+      };
+      el.addEventListener('click', toggle);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); }
       });
     });
     syncUrl();
@@ -164,8 +177,12 @@
   tagSel.addEventListener('change', () => { state.tag = tagSel.value; state.page = 1; render(); });
   eraSel.addEventListener('change', () => { state.era = eraSel.value; state.page = 1; render(); });
   sortSel.addEventListener('change', () => { state.sort = sortSel.value; state.page = 1; render(); });
-  editChk.addEventListener('change', () => { state.edit = editChk.checked; state.page = 1; render(); });
-  fitChk.addEventListener('change', () => { state.fit = fitChk.checked; state.page = 1; render(); });
+  editBtn.addEventListener('click', () => {
+    state.edit = !state.edit; setChip(editBtn, state.edit); state.page = 1; render();
+  });
+  fitBtn.addEventListener('click', () => {
+    state.fit = !state.fit; setChip(fitBtn, state.fit); state.page = 1; render();
+  });
   $('#prev').addEventListener('click', () => { state.page--; render(); window.scrollTo(0, 0); });
   $('#next').addEventListener('click', () => { state.page++; render(); window.scrollTo(0, 0); });
 

@@ -782,17 +782,39 @@ details.outer .body { padding: 0 16px 16px; display: flex; flex-wrap: wrap; gap:
 .input:hover { border-color: var(--text-2); }
 .input::placeholder { color: var(--muted); }
 select.input { appearance: none; }
-.checks { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
-.check {
+.tool-toggles { display: flex; gap: 8px; align-self: end; }
+.chip-toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  font-size: 14px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
   color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background 150ms var(--ease), border-color 150ms var(--ease),
+              box-shadow 150ms var(--ease), transform 150ms var(--ease), color 150ms var(--ease);
 }
-.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.chip-toggle::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 150ms var(--ease);
+}
+.chip-toggle:hover { border-color: var(--text-2); color: var(--text); transform: translateY(-1px); }
+.chip-toggle.on {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 16px -6px var(--accent);
+}
+.chip-toggle.on::before { background: #fff; }
 .result-line { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
 .result-line .mono { color: var(--text-2); }
 
@@ -800,7 +822,7 @@ select.input { appearance: none; }
 .track-row { border-bottom: 1px solid var(--border); }
 .track-main {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
   gap: 16px;
   align-items: center;
   width: 100%;
@@ -812,13 +834,33 @@ select.input { appearance: none; }
   text-align: left;
   cursor: pointer;
   min-height: 56px;
-  transition: background-color 120ms var(--ease);
+  transition: background-color 120ms var(--ease), padding 160ms var(--ease);
 }
 .track-main:hover { background: var(--surface); }
-.track-pos { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: right; }
+.track-pos { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--accent); text-align: right; }
+.track-mid { display: flex; flex-direction: column; gap: 2px; justify-content: center; min-width: 0; }
 .track-title { font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .track-artists { font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-links { display: flex; gap: 6px; align-items: center; }
+.svc {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: color 120ms var(--ease), border-color 120ms var(--ease), background 120ms var(--ease);
+}
+.svc:hover { color: var(--accent); border-color: var(--accent); background: var(--surface); }
 .track-badges { display: flex; gap: 6px; }
+/* раскрытая строка «раздувается»: цвет, крупнее шрифт, больше воздуха */
+.track-row.open { background: linear-gradient(90deg, rgba(178, 105, 255, 0.10), rgba(232, 121, 249, 0.05)); }
+.track-row.open .track-main { padding: 18px 8px; }
+.track-row.open .track-title { font-size: 17px; font-weight: 600; }
+.track-row.open .track-artists { font-size: 14px; color: var(--text-2); }
+.track-row.open .track-pos { font-size: 18px; }
+.track-row.open .track-detail { padding-left: 60px; }
 .badge {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -895,7 +937,8 @@ body.vhs::after { opacity: 0.08; }
   .wrap { padding: 0 16px; }
   .hero { padding: 40px 0 32px; }
   .section { padding: 48px 0 0; }
-  .track-main { grid-template-columns: 36px minmax(0, 1fr); }
+  .track-main { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  .track-links { display: none; }
   .track-badges { display: none; }
   .track-detail { padding-left: 8px; }
   .site-nav a:not(.btn) { display: none; }

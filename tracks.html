@@ -35,7 +35,7 @@
   <main class="wrap">
     <div class="catalog-head">
       <h1>Каталог</h1>
-      <p>Позиция = время: 1 — самое новое, 736 — самое старое. Раскройте строку, чтобы найти трек на сервисах. Deep links: <span class="mono">tracks.html?artist=…&amp;tag=…&amp;era=…</span></p>
+      <p>Позиция = время: 1 — самое новое, 736 — самое старое. Нажмите на строку — она раскроется; кнопки — поиск трека на сервисах.</p>
     </div>
 
     <div class="toolbar">
@@ -67,10 +67,10 @@
           <option value="title">Название</option>
         </select>
       </div>
-    </div>
-    <div class="checks">
-      <label class="check"><input type="checkbox" id="edit"> только эдиты</label>
-      <label class="check"><input type="checkbox" id="fit"> только фиты</label>
+      <div class="tool-toggles" role="group" aria-label="Быстрые фильтры">
+        <button type="button" class="chip-toggle" id="edit" aria-pressed="false">только эдиты</button>
+        <button type="button" class="chip-toggle" id="fit" aria-pressed="false">только фиты</button>
+      </div>
     </div>
 
     <p class="result-line"></p>
