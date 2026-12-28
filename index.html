@@ -28,7 +28,7 @@
         <a href="#genres">Жанры</a>
         <a href="#artists">Артисты</a>
         <a href="#timeline">Таймлайн</a>
-        <a href="#vibe">Настроения</a>
+        <a href="#words">Темы</a>
         <a href="#scene">Сцена</a>
         <a href="#style">Эстетика</a>
         <a href="#play">Игры</a>
@@ -45,7 +45,7 @@
           <div>
             <p class="kicker"><span class="star">⚸</span> паспорт вкуса · снимок <span data-snap>—</span></p>
             <h1>Digital Emo / Underground Romantic</h1>
-            <p class="lede">Меланхоличный интернет-андеграунд, который обрастает трэп-эстетикой. Это не плейлист, а музыкальный ДНК: каталог, аналитика и эстетика одной сцены — от Lil Peep до Кишлака.</p>
+            <p class="lede">Меланхоличный интернет-андеграунд, который обрастает трэп-эстетикой.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="tracks.html">Открыть каталог</a>
               <button class="btn btn-quiet" id="spin" type="button">Крутить волну ⚸</button>
@@ -62,7 +62,7 @@
             <div class="jcard-rows"></div>
             <div class="jcard-barcode" aria-hidden="true"></div>
             <div class="jcard-foot mono">
-              <span>X / Y / Z = волна / треки / альбомы</span>
+              <span>слышал волной · полюбил сам ♥</span>
               <span class="star">⚸</span>
             </div>
           </aside>
@@ -73,7 +73,6 @@
           <div class="counter"><div class="value" data-count="statsArtists">0</div><div class="label">исследовано волной</div></div>
           <div class="counter"><div class="value" data-count="albums">0</div><div class="label">альбомов в коллекции</div></div>
         </div>
-        <p class="counter-note" data-hours></p>
       </div>
       <div class="marquee" aria-hidden="true"><div class="marquee-track"></div></div>
     </section>
@@ -82,11 +81,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2><span class="star">⚸</span>Жанровая карта</h2>
-          <p>Доли считаются из данных по жанру артиста. Edits — сквозной способ потребления, а не жанр: переключатель распределяет их обратно по жанрам.</p>
-        </div>
-        <div class="seg" role="group" aria-label="Режим эдитов">
-          <button type="button" data-mode="layer" aria-pressed="true">эдиты как слой</button>
-          <button type="button" data-mode="distributed" aria-pressed="false">эдиты распределены</button>
+          <p>Доли жанров — по данным Last.fm: теги пересекаются между собой, круг показывает нормализованные доли топ-жанров.</p>
         </div>
         <div class="genre-grid" style="margin-top:28px">
           <div class="donut-box">
@@ -95,43 +90,21 @@
           </div>
           <div class="legend"></div>
         </div>
-        <p class="method-note">Метод: экспертная оценка жанра по артисту (top-100 покрывают большую часть треков), остальным — тег scene. Не жанровая экспертиза каждого трека.</p>
+        <p class="method-note">Источник: Last.fm-теги (data/enrich/lastfm.json). Проценты теговые — артист мог попасть в несколько жанров.</p>
       </div>
     </section>
 
     <section class="section" id="artists">
       <div class="wrap">
-        <div class="section-head">
-          <h2><span class="star">⚸</span>Артисты</h2>
-          <p>Четыре регистра: ядро (собираю сам и волна носит), волна (алгоритм крутит), коллекция (X=0, принёс вручную), разведка (0/0/0, пришёл до статистики). Клик — фильтр каталога.</p>
-        </div>
-        <p class="tier-label">ЯДРО · X≥30 и Y≥10</p>
         <div class="artist-grid"></div>
-        <p class="tier-label">ВОЛНА · X≥20</p>
+        <p class="tier-label">ВОЛНА · волна крутит, но я не собираю</p>
         <div class="artist-rows"></div>
-        <details class="outer" data-tier="collection"><summary></summary><div class="body"></div></details>
-        <details class="outer" data-tier="scout"><summary></summary><div class="body"></div></details>
-        <p class="method-note" data-rest></p>
 
         <div class="section-head" style="margin-top:56px">
           <h2>Топ-15 по трекам</h2>
           <p>Сколько треков артиста лежит в избранном. Фиолетовый — рекордсмен канона.</p>
         </div>
         <div class="bars"></div>
-
-        <div class="section-head" style="margin-top:56px">
-          <h2>Волна × Коллекция</h2>
-          <p>Scatter: X — сколько крутила «Моя волна», Y — сколько треков артиста в избранном. Квадранты: ядро справа сверху, периферия слева снизу.</p>
-        </div>
-        <div class="scatter-box"><svg id="scatter" viewBox="0 0 600 420" role="img" aria-label="Точечная диаграмма волна-коллекция"></svg>
-        <p class="axis-note">логиарифмические шкалы · клик по точке — фильтр каталога</p></div>
-
-        <div class="section-head" style="margin-top:56px">
-          <h2>Лидерборд «навязанности»</h2>
-          <p>Коэффициент X/Y: сколько раз волна крутила одного артиста на один трек в коллекции. Два режима потребления — «собираю сам» против «радио крутит».</p>
-        </div>
-        <div class="bars" id="xy-board"></div>
-        <p class="method-note" data-xy-note></p>
       </div>
     </section>
 
@@ -142,29 +115,6 @@
           <p>Позиция в коллекции = время: снизу вверх от фундамента к свежему. У каждого слоя — описание и треки-маркеры (по клику — поиск на сервисах).</p>
         </div>
         <div class="timeline"></div>
-
-        <div class="section-head" style="margin-top:56px">
-          <h2>Сейчас в ротации</h2>
-          <p data-rotation-note></p>
-        </div>
-        <div class="timeline" id="rotation"></div>
-      </div>
-    </section>
-
-    <section class="section" id="vibe">
-      <div class="wrap">
-        <div class="section-head">
-          <h2><span class="star">⚸</span>Настроения: две линзы</h2>
-          <p>10 шкал вкуса — субъективная оценка, не вычисление. Линза A — консервативная, линза B — приукрашенная. Честно: две линзы — один вкус.</p>
-        </div>
-        <div class="seg" role="group" aria-label="Линза оценок">
-          <button type="button" data-lens="A" aria-pressed="true">линза A · консервативно</button>
-          <button type="button" data-lens="B" aria-pressed="false">линза B · с оптимизмом</button>
-        </div>
-        <div class="radar-wrap" style="margin-top:20px">
-          <div class="radar-box"><svg id="radar" viewBox="0 0 320 320" role="img" aria-label="Радар настроений вкуса"></svg></div>
-          <p class="radar-note" data-radar-note></p>
-        </div>
       </div>
     </section>
 
@@ -172,30 +122,13 @@
       <div class="wrap">
         <div class="section-head">
           <h2><span class="star">⚸</span>Словарь сцены</h2>
-          <p>Теги и слова, которые повторяются из трека в трек: общий язык сцены. Клик по тегу — фильтр каталога.</p>
+          <p>Теги, которые повторяются из трека в трек: общий язык сцены. Клик по тегу — фильтр каталога.</p>
         </div>
         <div class="tag-cloud" id="tag-cloud"></div>
 
         <div class="section-head" style="margin-top:40px">
-          <h2>Частотные слова из названий</h2>
-        </div>
-        <div class="word-cloud" id="word-cloud"></div>
-
-        <div class="section-head" style="margin-top:40px">
-          <h2>Одинаковые названия у разных артистов</h2>
-          <p>Сцена говорит на одном языке — даже названия совпадают.</p>
-        </div>
-        <div class="repeat-list" id="repeats"></div>
-
-        <div class="section-head" style="margin-top:40px">
-          <h2>Эмотиконы в названиях</h2>
-          <p>Трагическое подаётся со смайлом.</p>
-        </div>
-        <div class="emote-row" id="emotes"></div>
-
-        <div class="section-head" style="margin-top:40px">
           <h2>Языковой портрет</h2>
-          <p>Русскость растёт к верху таймлайна, англоязычный слой работает как исток, японский — вторая культурная ось.</p>
+          <p>Разбивка по языкам названий — по данным Last.fm: русскость основной слой, английский — исток андеграунда, японский — вторая культурная ось.</p>
         </div>
         <div class="genre-grid">
           <div class="donut-box">
@@ -204,6 +137,7 @@
           </div>
           <div class="legend" id="lang-legend"></div>
         </div>
+        <p class="method-note">Источник: Last.fm (data/enrich/lastfm.json). Instrumental и Unknown показаны отдельно.</p>
       </div>
     </section>
 
@@ -213,7 +147,7 @@
           <h2><span class="star">⚸</span>Сеть сцены</h2>
           <p>Узлы — артисты (размер = число треков), рёбра — совместки. Клик по узлу — фильтр каталога. Я слушаю сцену, а не звёзд.</p>
         </div>
-        <div class="net-box"><canvas id="net" width="900" height="560" aria-label="Граф фитов"></canvas>
+        <div class="net-box"><canvas id="net" width="900" height="700" aria-label="Граф фитов"></canvas>
         <p class="net-hint">силовой граф · клик по узлу открывает каталог с этим артистом</p></div>
 
         <div class="section-head" style="margin-top:56px">
@@ -231,24 +165,6 @@
           <p>Шесть регистров одного вкуса + клинический нейминг + карточка-противовес «Милота».</p>
         </div>
         <div class="aes-grid" id="aes-grid"></div>
-
-        <div class="section-head" style="margin-top:56px">
-          <h2>Достижения</h2>
-          <p>Все числа — из data.json.</p>
-        </div>
-        <div class="achv-grid" id="achv-grid"></div>
-
-        <div class="section-head" style="margin-top:56px">
-          <h2>Загадки данных</h2>
-          <p>Аномалии, которые видно только если читать статистику целиком.</p>
-        </div>
-        <div class="puzzle-list" id="puzzles"></div>
-
-        <div class="section-head" style="margin-top:56px">
-          <h2>Слепые зоны и мосты</h2>
-          <p>Что недооценено в коллекции и где достраивать сцену.</p>
-        </div>
-        <div class="blind-grid" id="blind-grid"></div>
       </div>
     </section>
 
@@ -256,35 +172,9 @@
       <div class="wrap">
         <div class="section-head">
           <h2><span class="star">⚸</span>Игры и лаборатория</h2>
-          <p>Интерактив: трек дня, генератор названий, бинго, квиз и совпадение вкусов.</p>
         </div>
 
         <div class="game-grid">
-          <div class="game-card" id="day-card">
-            <h3>Трек дня</h3>
-            <p>Один и тот же трек у всех в течение дня: seed = дата. Повод возвращаться завтра.</p>
-            <div class="out" data-day-out>—</div>
-            <button class="btn btn-quiet" id="day-again" type="button">Другой день ↻</button>
-            <button class="btn btn-quiet" id="day-share" type="button">Поделиться</button>
-          </div>
-
-          <div class="game-card" id="gen-card">
-            <h3>Генератор названий</h3>
-            <p>«Сгенерируй трек, который мог бы существовать в этой сцене»: марковская цепочка по 736 названиям + пул артистов.</p>
-            <div class="out" data-gen-out>—</div>
-            <button class="btn btn-quiet" id="gen-btn" type="button">Сгенерировать</button>
-            <button class="btn btn-quiet" id="gen-share" type="button">Поделиться</button>
-            <p class="fine">сгенерировано, не существует</p>
-          </div>
-
-          <div class="game-card" id="bingo-card">
-            <h3>Бинго вкуса</h3>
-            <p>Отмечай клише сцены, которые про тебя. Соберёшь линию — БИНГО.</p>
-            <div class="bingo-grid" id="bingo"></div>
-            <div class="bingo-banner" id="bingo-banner" hidden>БИНГО! ⚸</div>
-            <button class="btn btn-quiet" id="bingo-png" type="button">Скачать PNG</button>
-          </div>
-
           <div class="game-card" id="quiz-card">
             <h3>Угадай артиста</h3>
             <p>10 вопросов «чей трек „…"?» — 4 варианта из артистов коллекции.</p>
@@ -299,25 +189,16 @@
             <h3>Совпадение вкусов</h3>
             <p>Введи 5 любимых артистов — нечёткое сравнение с 500+ имён коллекции. Алиасы не сливаются автоматически.</p>
             <div class="match-form">
-              <input class="input" id="match-input" type="text" placeholder="Артисты через запятую">
+              <input class="input" id="match-0" type="text" placeholder="1-й любимый артист">
+              <input class="input" id="match-1" type="text" placeholder="2-й любимый артист">
+              <input class="input" id="match-2" type="text" placeholder="3-й артист">
+              <input class="input" id="match-3" type="text" placeholder="4-й артист">
+              <input class="input" id="match-4" type="text" placeholder="5-й артист">
               <button class="btn btn-quiet" id="match-btn" type="button">Сравнить</button>
             </div>
             <div class="match-result" data-match-out hidden></div>
           </div>
-
-          <div class="game-card" id="share-card">
-            <h3>Share-карточка</h3>
-            <p>PNG 1080×1350 для сторис: архетип, топ-5 артистов, счётчики.</p>
-            <button class="btn btn-quiet" id="share-btn" type="button">Собрать карточку ↓</button>
-            <div class="out" data-share-out hidden></div>
-          </div>
         </div>
-
-        <div class="section-head" style="margin-top:56px">
-          <h2>Ситуативные плейлисты</h2>
-          <p>Курируемые подборки по настроению. Клик — поиск трека на сервисах.</p>
-        </div>
-        <div class="playlist-grid" id="playlists"></div>
 
         <div class="progress">
           <div class="bar"><div class="fill" id="progress-fill"></div></div>

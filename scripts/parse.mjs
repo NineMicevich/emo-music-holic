@@ -26,6 +26,7 @@ const eras = readJson('data/enrich/eras.json', null);
 const curated = readJson('data/enrich/curated.json', {});
 const scales = readJson('data/enrich/scales.json', null);
 const manualTags = readJson('data/enrich/tags.json', { tags: {} });
+const lastfm = readJson('data/enrich/lastfm.json', null);
 
 const EDIT_RE = /(speed[\s-]?up|sped[\s-]?up|slowed|nightcore|mashup|chopped|screwed|\bdemo\b|демка|hoodtrap|mylancore)/i;
 const STRIP_RE = /(\(?\s*(speed[\s-]?up|sped[\s-]?up|slowed(\s+down)?|nightcore(\s+version)?|mashup|chopped\s*(&|and)\s*screwed|demo|демка|remix|original)\s*\)?|x\s+(hoodtrap|mylancore)|\bhoodtrap\b|\bmylancore\b)/gi;
@@ -213,6 +214,7 @@ const data = {
   genres: Object.fromEntries(Object.entries(genres).filter(([k]) => !k.startsWith('_'))),
   scales: scales ? { labels: scales.labels, lenses: scales.lenses, method: scales._note || 'субъективная оценка' } : null,
   curated: curatedData,
+  lastfm,
   variants: report.variantPairs,
   puzzles: {
     favWithoutStats: report.favWithoutStats,
