@@ -1,25 +1,13 @@
 /* Темы «жесть ↔ котики», ambient снег/дождь, konami → VHS.
    Состояние темы — в localStorage. prefers-reduced-motion глушит ambient и VHS-полосу. */
 (() => {
-  const KEY = 'mh-theme';
   const ambientCanvas = document.getElementById('ambient');
   let ambientMode = 'off';
   const savedAmbient = localStorage.getItem('mh-ambient');
   if (savedAmbient === 'snow' || savedAmbient === 'rain') ambientMode = savedAmbient;
 
-  const applyTheme = (theme) => {
-    document.body.dataset.theme = theme;
-    localStorage.setItem(KEY, theme);
-    const btn = document.getElementById('theme-toggle');
-    if (btn) btn.textContent = theme === 'koti' ? '♡ котики' : '⚸ жесть';
-  };
-
-  applyTheme(localStorage.getItem(KEY) || 'zhest');
-
-  const btn = document.getElementById('theme-toggle');
-  if (btn) btn.addEventListener('click', () => {
-    applyTheme(document.body.dataset.theme === 'koti' ? 'zhest' : 'koti');
-  });
+  /* переключателе темы больше нет: оставлена одна тема «жесть» */
+  document.body.dataset.theme = 'zhest';
 
   /* ambient */
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

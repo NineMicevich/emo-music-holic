@@ -132,7 +132,10 @@ for (const t of tracks) {
     }
 }
 
+const tierOverride = curated?.tiers || {};
 const tierOf = (s) => {
+  if (tierOverride.promote?.includes(s.name)) return 'core';
+  if (tierOverride.demote?.includes(s.name)) return 'wave';
   if (s.x === 0 && s.y === 0 && s.z === 0) return 'scout';
   if (s.x === 0) return 'collection';
   if (s.x >= 30 && s.y >= 10) return 'core';

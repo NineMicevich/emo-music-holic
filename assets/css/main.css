@@ -249,17 +249,18 @@ a { color: inherit; }
   margin: 0;
 }
 .jcard-snap { font-size: 11px; color: var(--muted); }
-.jcard-rows { display: grid; gap: 8px; margin-bottom: 20px; }
+.jcard-rows { display: grid; gap: 4px; margin-bottom: 12px; }
 .jcard-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2px;
-  font-size: 13px;
-  padding-bottom: 8px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 2px 0;
+  font-size: 12px;
 }
-.jcard-row .name { color: var(--text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.jcard-row .calc { color: var(--text-2); font-size: 12px; }
-.jcard-row .res { color: var(--accent); font-size: 12px; font-family: var(--font-mono); }
+.jcard-row .name { color: var(--text); font-weight: 500; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jcard-row .calc { color: var(--text-2); font-size: 11px; }
+.jcard-row .res { color: var(--accent); font-size: 11px; font-family: var(--font-mono); text-align: right; white-space: nowrap; }
 .jcard-barcode {
   height: 32px;
   border-radius: 4px;
@@ -400,7 +401,7 @@ a { color: inherit; }
 }
 .artist-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .artist-card {
@@ -415,7 +416,7 @@ a { color: inherit; }
 .artist-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
 .artist-card .name { font-weight: 500; font-size: 15px; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .artist-card .calc { font-size: 12px; color: var(--text-2); }
-.artist-card .res { font-size: 12px; color: var(--accent); font-family: var(--font-mono); margin-top: 2px; }
+.artist-card .res { font-size: 12px; color: var(--accent); font-family: var(--font-mono); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .artist-rows { display: grid; gap: 4px; }
 .artist-row {
   display: grid;
