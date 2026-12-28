@@ -14,6 +14,7 @@
   };
   const trW = (n) => plural(n, 'трек', 'трека', 'треков');
   const albW = (n) => plural(n, 'альбом', 'альбома', 'альбомов');
+  const FOLDER = '<svg class="ic-folder" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h4.5l1.5 1.5H15v7.5H1z" fill="currentColor"/></svg>';
 
   document.querySelectorAll('[data-count]').forEach((el) => {
     animateCount(el, data.meta[el.dataset.count]);
@@ -24,14 +25,14 @@
 
   /* ядро сцены: сортировка по «слышал + полюбил» */
   const core = data.artists.filter((a) => a.tier === 'core').sort((a, b) => (b.x + b.y) - (a.x + a.y));
-  const calcLine = (a) => `${a.x} слышал + ${a.y} полюбил`;
+  const calcLine = (a) => `${a.x + a.y} слышал`;
   const resLine = (a) =>
-    `= ${a.y} ${trW(a.y)} ♥` + (a.z ? ` и ${a.z} ${albW(a.z)} 📁` : '');
+    `= ${a.y} ${trW(a.y)} ♥` + (a.z ? ` и ${a.z} ${albW(a.z)} ${FOLDER}` : '');
   document.querySelector('.jcard-rows').innerHTML = core.map((a) =>
     `<div class="jcard-row">
       <span class="name">${esc(a.name)}</span>
       <span class="calc">${esc(calcLine(a))}</span>
-      <span class="res">${esc(resLine(a))}</span>
+      <span class="res">${resLine(a)}</span>
     </div>`
   ).join('');
 
@@ -86,7 +87,7 @@
     `<a class="artist-card" href="${href(a.name)}">
       <div class="name">${esc(a.name)}</div>
       <div class="calc">${esc(calcLine(a))}</div>
-      <div class="res">${esc(resLine(a))}</div>
+      <div class="res">${resLine(a)}</div>
     </a>`
   ).join('');
 
@@ -94,8 +95,8 @@
   document.querySelector('.artist-rows').innerHTML = wave.map((a) =>
     `<a class="artist-row" href="${href(a.name)}">
       <span>${esc(a.name)}</span>
-      <span class="xyz">${a.x}+${a.y} слышал</span>
-      <span class="tc">${a.y} ♥${a.z ? ` · ${a.z} 📁` : ''}</span>
+      <span class="xyz">${a.x + a.y} слышал</span>
+      <span class="tc">${a.y} ♥${a.z ? ` · ${a.z} ${FOLDER}` : ''}</span>
     </a>`
   ).join('');
 })();

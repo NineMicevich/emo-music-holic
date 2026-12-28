@@ -138,8 +138,4 @@
     out.innerHTML = `<span class="pct">${pct}%</span> — ${verdict}<br><span style="font-size:12px;color:var(--muted)">${hits.map(esc).join('<br>')}<br>алиасы (cupsiziki ≠ CUPSIZE и т.п.) автоматически не сливаются</span>`;
   });
 
-  /* ---------- прогресс коллекции ---------- */
-  const GOAL = 1000;
-  $('#progress-fill').style.width = Math.min(100, data.meta.tracks / GOAL * 100).toFixed(1) + '%';
-  $('#progress-label').innerHTML = `<span class="mono">${data.meta.tracks} / ${GOAL}</span> треков — игровая цель, обновляется со снапшотами`;
 })();

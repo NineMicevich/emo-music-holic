@@ -18,7 +18,7 @@
 </head>
 <body>
   <canvas id="ambient" aria-hidden="true"></canvas>
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="wrap">
       <a class="logo" href="./">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#b26bff"/></svg>
@@ -33,6 +33,13 @@
         <a href="#style">Эстетика</a>
         <a href="#play">Игры</a>
         <a class="btn btn-quiet" href="tracks.html">Каталог</a>
+        <span class="ambient-control">фон:
+          <span class="seg" role="group" aria-label="Ambient-эффект">
+            <button type="button" data-ambient="snow" aria-pressed="false">снег</button>
+            <button type="button" data-ambient="rain" aria-pressed="false">дождь</button>
+            <button type="button" data-ambient="off" aria-pressed="true">выкл</button>
+          </span>
+        </span>
       </nav>
     </div>
   </header>
@@ -43,7 +50,7 @@
         <div class="hero-grid">
           <div>
             <p class="kicker"><span class="star">⚸</span> паспорт вкуса · снимок <span data-snap>—</span></p>
-            <h1>Digital Emo / Underground Romantic</h1>
+            <h1>Digital Emo / <br>Underground Romantic</h1>
             <p class="lede">Меланхоличный интернет-андеграунд, который обрастает трэп-эстетикой.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="tracks.html">Открыть каталог</a>
@@ -198,30 +205,16 @@
           </div>
         </div>
 
-        <div class="progress">
-          <div class="bar"><div class="fill" id="progress-fill"></div></div>
-          <p class="label" id="progress-label"></p>
-        </div>
+
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span class="snap mono">снимок <span data-snap>—</span> · все числа из data.json</span>
-      <div class="links">
-        <span class="ambient-control">фон:
-          <span class="seg" role="group" aria-label="Ambient-эффект">
-            <button type="button" data-ambient="snow" aria-pressed="false">снег</button>
-            <button type="button" data-ambient="rain" aria-pressed="false">дождь</button>
-            <button type="button" data-ambient="off" aria-pressed="true">выкл</button>
-          </span>
-        </span>
-        <a href="src/data/data.json" download>JSON</a>
-        <a href="src/data/collection.csv" download>CSV</a>
-        <a href="https://noiz.bio" target="_blank" rel="noopener">noiz.bio</a>
-        <a href="tracks.html">Каталог</a>
-      </div>
+      <a href="https://noiz.bio/nine" target="_blank" rel="noopener">noiz.bio/nine</a>
+      <a href="#top" class="to-top" aria-label="Наверх">↑</a>
+      <a href="tracks.html">Каталог</a>
     </div>
   </footer>
 

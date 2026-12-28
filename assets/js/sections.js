@@ -51,10 +51,10 @@
   }
   $('#lang-donut').innerHTML = paths;
   $('#lang-legend').innerHTML = rows;
-  $('#lang-donut').closest('.genre-grid').querySelector('.donut-center .n').textContent = langTotal;
+  $('#lang-donut').closest('.genre-grid').querySelector('.donut-center .n').textContent = data.meta.tracks;
 
   /* ---------- граф фитов: все узлы подписаны, раскладка аккуратнее ---------- */
-  const netNodes = data.artists.filter(a => a.trackCount >= 2).sort((a, b) => b.trackCount - a.trackCount).slice(0, 60);
+  const netNodes = data.artists.filter(a => a.trackCount >= 2).sort((a, b) => b.trackCount - a.trackCount).slice(0, 40);
   const idOf = new Map(netNodes.map(a => [a.name, a]));
   const netEdges = data.edges.filter(e => idOf.has(e.a) && idOf.has(e.b));
   const canvas = $('#net');
@@ -75,13 +75,13 @@
   const idx = new Map(nodes.map((n, i) => [n.name, i]));
   const edges = netEdges.map(e => ({ a: idx.get(e.a), b: idx.get(e.b), w: e.weight }));
   /* 400 итераций силовой раскладки */
-  for (let iter = 0; iter < 400; iter++) {
+  for (let iter = 0; iter < 500; iter++) {
     for (const n of nodes) { n.fx = 0; n.fy = 0; }
     for (let i = 0; i < nodes.length; i++)
       for (let j = i + 1; j < nodes.length; j++) {
         const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
         const d2 = dx * dx + dy * dy + 1;
-        const f = 4200 / d2;
+        const f = 6000 / d2;
         nodes[i].fx += dx * f / Math.sqrt(d2); nodes[i].fy += dy * f / Math.sqrt(d2);
         nodes[j].fx -= dx * f / Math.sqrt(d2); nodes[j].fy -= dy * f / Math.sqrt(d2);
       }
@@ -89,19 +89,31 @@
       const A = nodes[e.a], B = nodes[e.b];
       const dx = B.x - A.x, dy = B.y - A.y;
       const d = Math.sqrt(dx * dx + dy * dy) + 0.1;
-      const f = (d - 160) * 0.025;
+      const f = (d - 170) * 0.03;
       A.fx += dx / d * f; A.fy += dy / d * f;
       B.fx -= dx / d * f; B.fy -= dy / d * f;
     }
-    const cool = 1 - iter / 450;
+    const cool = 1 - iter / 550;
     for (const n of nodes) {
       n.x += Math.max(-10, Math.min(10, n.fx)) * cool;
       n.y += Math.max(-10, Math.min(10, n.fy)) * cool;
       n.x = Math.max(60, Math.min(W - 60, n.x));
       n.y = Math.max(30, Math.min(H - 30, n.y));
-      n.fx += (W / 2 - n.x) * 0.006;
-      n.fy += (H / 2 - n.y) * 0.006;
+      n.fx += (W / 2 - n.x) * 0.004;
+      n.fy += (H / 2 - n.y) * 0.004;
     }
+    /* коллизии: точки не слипаются, линии не проходят сквозь узлы */
+    for (let i = 0; i < nodes.length; i++)
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+        const d = Math.sqrt(dx * dx + dy * dy) || 0.1;
+        const min = nodes[i].r + nodes[j].r + 26;
+        if (d < min) {
+          const push = (min - d) * 0.5;
+          nodes[i].x += dx / d * push; nodes[i].y += dy / d * push;
+          nodes[j].x -= dx / d * push; nodes[j].y -= dy / d * push;
+        }
+      }
   }
   const accent = cssVar('--accent'), text2 = cssVar('--text-2');
   ctx.fillStyle = cssVar('--bg');
@@ -136,7 +148,7 @@
   });
 
   /* ---------- лаборатория версий ---------- */
-  $('#versions').innerHTML = (data.variants || []).map(v =>
+  $('#versions').innerHTML = (data.variants || []).slice(0, 4).map(v =>
     `<div class="version-card">
       <div class="pair">
         <div class="v"><span class="t">${esc(v.original.split(' - ').slice(1).join(' - ') || v.original)}</span><span class="a">${esc(v.original.split(' - ')[0])}</span></div>

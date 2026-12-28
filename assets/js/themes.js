@@ -2,9 +2,15 @@
    Состояние темы — в localStorage. prefers-reduced-motion глушит ambient и VHS-полосу. */
 (() => {
   const ambientCanvas = document.getElementById('ambient');
-  let ambientMode = 'off';
-  const savedAmbient = localStorage.getItem('mh-ambient');
-  if (savedAmbient === 'snow' || savedAmbient === 'rain') ambientMode = savedAmbient;
+  /* зима (1 декабря — 28 февраля): снег включается сам, если пользователь не выбрал вручную */
+  const winter = () => {
+    const d = new Date();
+    const m = d.getMonth() + 1, day = d.getDate();
+    return m === 12 || m === 1 || (m === 2 && day <= 28);
+  };
+  let ambientMode = winter() ? 'snow' : 'off';
+  const savedAmbient = localStorage.getItem('mh-ambient-choice');
+  if (savedAmbient === 'snow' || savedAmbient === 'rain' || savedAmbient === 'off') ambientMode = savedAmbient;
 
   /* переключателе темы больше нет: оставлена одна тема «жесть» */
   document.body.dataset.theme = 'zhest';
@@ -64,7 +70,6 @@
 
   function setAmbient(mode) {
     ambientMode = mode;
-    localStorage.setItem('mh-ambient', mode);
     document.querySelectorAll('[data-ambient]').forEach(b =>
       b.setAttribute('aria-pressed', String(b.dataset.ambient === mode)));
     if (ambientMode !== 'off' && !reduced) {
@@ -78,7 +83,10 @@
   }
 
   document.querySelectorAll('[data-ambient]').forEach(b => {
-    b.addEventListener('click', () => setAmbient(b.dataset.ambient));
+    b.addEventListener('click', () => {
+      setAmbient(b.dataset.ambient);
+      localStorage.setItem('mh-ambient-choice', b.dataset.ambient);
+    });
   });
   setAmbient(ambientMode);
   addEventListener('resize', () => { if (ambientMode !== 'off' && !reduced) sizeCanvas(); });
