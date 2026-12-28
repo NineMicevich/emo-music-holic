@@ -26,12 +26,13 @@
   /* ядро сцены: сортировка по «слышал + полюбил» */
   const core = data.artists.filter((a) => a.tier === 'core').sort((a, b) => (b.x + b.y) - (a.x + a.y));
   const calcLine = (a) => `${a.x + a.y} слышал`;
+  const jcardCalc = (a) => `\u00A0\u00A0|\u00A0\u00A0${a.x + a.y} слышал`;
   const resLine = (a) =>
     `= ${a.y} ${trW(a.y)} ♥` + (a.z ? ` и ${a.z} ${albW(a.z)} ${FOLDER}` : '');
   document.querySelector('.jcard-rows').innerHTML = core.map((a) =>
     `<div class="jcard-row">
       <span class="name">${esc(a.name)}</span>
-      <span class="calc">${esc(calcLine(a))}</span>
+      <span class="calc">${jcardCalc(a)}</span>
       <span class="res">${resLine(a)}</span>
     </div>`
   ).join('');

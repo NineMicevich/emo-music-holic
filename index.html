@@ -24,7 +24,8 @@
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#b26bff"/></svg>
         emo://music.holic
       </a>
-      <nav class="site-nav" aria-label="Навигация">
+      <a class="btn btn-quiet" href="tracks.html">Каталог</a>
+      <nav class="site-nav spread" aria-label="Навигация">
         <a href="#genres">Жанры</a>
         <a href="#artists">Артисты</a>
         <a href="#timeline">Таймлайн</a>
@@ -32,8 +33,7 @@
         <a href="#scene">Сцена</a>
         <a href="#style">Эстетика</a>
         <a href="#play">Игры</a>
-        <a class="btn btn-quiet" href="tracks.html">Каталог</a>
-        <span class="ambient-control">фон:
+        <span class="ambient-control" aria-label="Ambient-эффект">
           <span class="seg" role="group" aria-label="Ambient-эффект">
             <button type="button" data-ambient="snow" aria-pressed="false">снег</button>
             <button type="button" data-ambient="rain" aria-pressed="false">дождь</button>
@@ -152,7 +152,7 @@
           <h2><span class="star">⚸</span>Сеть сцены</h2>
           <p>Узлы — артисты (размер = число треков), рёбра — совместки. Клик по узлу — фильтр каталога. Я слушаю сцену, а не звёзд.</p>
         </div>
-        <div class="net-box"><canvas id="net" width="900" height="700" aria-label="Граф фитов"></canvas>
+        <div class="net-box"><canvas id="net" width="1000" height="800" aria-label="Граф фитов"></canvas>
         <p class="net-hint">силовой граф · клик по узлу открывает каталог с этим артистом</p></div>
 
         <div class="section-head" style="margin-top:56px">

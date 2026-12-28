@@ -127,6 +127,7 @@ a { color: inherit; }
 }
 .logo svg { flex: none; }
 .site-nav { display: flex; align-items: center; gap: 4px; }
+.site-nav.spread { flex: 1; justify-content: space-between; }
 .site-nav a {
   display: inline-flex;
   align-items: center;
@@ -479,7 +480,7 @@ details.outer .body { padding: 0 16px 16px; display: flex; flex-wrap: wrap; gap:
 }
 .bar-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
 .bar-track { height: 20px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
-.bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 4px; }
+.bar-fill { display: inline-block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 4px; }
 .ic-folder { color: var(--text); vertical-align: -2px; }
 .bar-row.lead .name { color: var(--text); font-weight: 500; }
 .bar-row.lead .name { color: var(--text); font-weight: 500; }

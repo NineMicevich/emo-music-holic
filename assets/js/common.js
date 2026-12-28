@@ -54,5 +54,12 @@ window.MH = (() => {
     container.innerHTML = half + half;
   }
 
+  /* стрелка ↑ в подвале: надёжный скролл наверх на обеих страницах */
+  document.querySelectorAll('.to-top').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+
   return { esc, GENRES, reduced, loadData, searchUrls, animateCount, buildMarquee, cssVar };
 })();

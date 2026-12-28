@@ -59,22 +59,26 @@
   const netEdges = data.edges.filter(e => idOf.has(e.a) && idOf.has(e.b));
   const canvas = $('#net');
   const ctx = canvas.getContext('2d');
-  const W = 900, H = 700;
-  /* стартовая раскладка: спираль, крупные артисты в центре */
+  const W = 1000, H = 800;
+  /* хаотичный старт: спираль + джиттер, крупные артисты ближе к центру */
   const nodes = netNodes.map((a, i) => {
     const t = i / netNodes.length;
-    const ang = i * 2.39996; /* golden angle */
-    const rad = 40 + t * (Math.min(W, H) / 2 - 80);
+    const ang = i * 2.39996 + Math.random() * 0.8;
+    const rad = 40 + t * (Math.min(W, H) / 2 - 90) + (Math.random() - 0.5) * 60;
     return {
       name: a.name, count: a.trackCount,
-      x: W / 2 + Math.cos(ang) * rad,
-      y: H / 2 + Math.sin(ang) * rad,
+      x: Math.max(50, Math.min(W - 50, W / 2 + Math.cos(ang) * rad)),
+      y: Math.max(40, Math.min(H - 40, H / 2 + Math.sin(ang) * rad)),
       r: 4 + Math.sqrt(a.trackCount) * 2.4
     };
   });
   const idx = new Map(nodes.map((n, i) => [n.name, i]));
   const edges = netEdges.map(e => ({ a: idx.get(e.a), b: idx.get(e.b), w: e.weight }));
-  /* 400 итераций силовой раскладки */
+  /* смежность: связанным точкам теснее можно, несвязанным — далеко */
+  const adj = new Set();
+  for (const e of edges) { adj.add(e.a + '|' + e.b); adj.add(e.b + '|' + e.a); }
+  const linked = (i, j) => adj.has(i + '|' + j);
+  /* 500 итераций силовой раскладки */
   for (let iter = 0; iter < 500; iter++) {
     for (const n of nodes) { n.fx = 0; n.fy = 0; }
     for (let i = 0; i < nodes.length; i++)
@@ -89,7 +93,7 @@
       const A = nodes[e.a], B = nodes[e.b];
       const dx = B.x - A.x, dy = B.y - A.y;
       const d = Math.sqrt(dx * dx + dy * dy) + 0.1;
-      const f = (d - 170) * 0.03;
+      const f = (d - 150) * 0.03;
       A.fx += dx / d * f; A.fy += dy / d * f;
       B.fx -= dx / d * f; B.fy -= dy / d * f;
     }
@@ -97,17 +101,17 @@
     for (const n of nodes) {
       n.x += Math.max(-10, Math.min(10, n.fx)) * cool;
       n.y += Math.max(-10, Math.min(10, n.fy)) * cool;
-      n.x = Math.max(60, Math.min(W - 60, n.x));
-      n.y = Math.max(30, Math.min(H - 30, n.y));
+      n.x = Math.max(50, Math.min(W - 50, n.x));
+      n.y = Math.max(40, Math.min(H - 40, n.y));
       n.fx += (W / 2 - n.x) * 0.004;
       n.fy += (H / 2 - n.y) * 0.004;
     }
-    /* коллизии: точки не слипаются, линии не проходят сквозь узлы */
+    /* коллизии: несвязанные разводим дальше, связанные — ближе */
     for (let i = 0; i < nodes.length; i++)
       for (let j = i + 1; j < nodes.length; j++) {
         const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
         const d = Math.sqrt(dx * dx + dy * dy) || 0.1;
-        const min = nodes[i].r + nodes[j].r + 26;
+        const min = nodes[i].r + nodes[j].r + (linked(i, j) ? 22 : 48);
         if (d < min) {
           const push = (min - d) * 0.5;
           nodes[i].x += dx / d * push; nodes[i].y += dy / d * push;
@@ -125,15 +129,38 @@
   }
   ctx.globalAlpha = 1;
   ctx.font = '10px JetBrains Mono, monospace';
-  for (const n of nodes) {
+  /* имена с подбором позиции: не наслаиваемся на другие имена и точки */
+  const placed = [];
+  const rectsOverlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  nodes.forEach((n, i) => {
     ctx.fillStyle = accent;
     ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = text2;
     const label = n.name.length > 22 ? n.name.slice(0, 21) + '…' : n.name;
-    const wLabel = ctx.measureText(label).width;
-    if (n.x + n.r + 6 + wLabel < W - 10) ctx.fillText(label, n.x + n.r + 6, n.y + 3);
-    else ctx.fillText(label, n.x - n.r - 6 - wLabel, n.y + 3);
-  }
+    const wL = ctx.measureText(label).width, hL = 12;
+    const cands = [
+      { x: n.x + n.r + 6, y: n.y - 6, w: wL, h: hL },
+      { x: n.x - n.r - 6 - wL, y: n.y - 6, w: wL, h: hL },
+      { x: n.x - wL / 2, y: n.y - n.r - 4 - hL, w: wL, h: hL },
+      { x: n.x - wL / 2, y: n.y + n.r + 4, w: wL, h: hL }
+    ];
+    let spot = null;
+    for (const c of cands) {
+      if (c.x < 4 || c.y < 4 || c.x + c.w > W - 4 || c.y + c.h > H - 4) continue;
+      if (placed.some(p => rectsOverlap(c, p))) continue;
+      let hit = false;
+      for (let k = 0; k < nodes.length; k++) {
+        if (k === i) continue;
+        const m = nodes[k];
+        if (rectsOverlap(c, { x: m.x - m.r - 2, y: m.y - m.r - 2, w: m.r * 2 + 4, h: m.r * 2 + 4 })) { hit = true; break; }
+      }
+      if (hit) continue;
+      spot = c; break;
+    }
+    spot ||= cands[0];
+    ctx.fillText(label, spot.x, spot.y + hL - 2);
+    placed.push(spot);
+  });
   canvas.addEventListener('click', (ev) => {
     const rect = canvas.getBoundingClientRect();
     const x = (ev.clientX - rect.left) * W / rect.width;
