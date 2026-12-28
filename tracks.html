@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — emo://music.holic</title>
+  <meta name="description" content="Все треки коллекции: поиск, фильтры по артисту и жанру, эдиты и фиты.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Каталог — emo://music.holic">
+  <meta property="og:description" content="736 треков одной сцены: поиск, фильтры, варианты треков.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="public/og.png">
+  <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="./">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#b26bff"/></svg>
+        emo://music.holic
+      </a>
+      <nav class="site-nav" aria-label="Навигация">
+        <a href="./">Главная</a>
+        <a href="./#genres">Жанры</a>
+        <a href="./#artists">Артисты</a>
+        <button class="theme-toggle" id="theme-toggle" type="button"><span class="dot" aria-hidden="true"></span> ⚸ жесть</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="catalog-head">
+      <h1>Каталог</h1>
+      <p>Позиция = время: 1 — самое новое, 736 — самое старое. Раскройте строку, чтобы найти трек на сервисах. Deep links: <span class="mono">tracks.html?artist=…&amp;tag=…&amp;era=…</span></p>
+    </div>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="q">Поиск</label>
+        <input class="input" id="q" type="search" placeholder="Название или артист" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="artist">Артист</label>
+        <select class="input" id="artist"></select>
+      </div>
+      <div class="field">
+        <label for="genre">Жанр</label>
+        <select class="input" id="genre"></select>
+      </div>
+      <div class="field">
+        <label for="tag">Тема</label>
+        <select class="input" id="tag"></select>
+      </div>
+      <div class="field">
+        <label for="era">Слой эволюции</label>
+        <select class="input" id="era"></select>
+      </div>
+      <div class="field">
+        <label for="sort">Сортировка</label>
+        <select class="input" id="sort">
+          <option value="pos">Позиция = время</option>
+          <option value="artist">Артист</option>
+          <option value="title">Название</option>
+        </select>
+      </div>
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="edit"> только эдиты</label>
+      <label class="check"><input type="checkbox" id="fit"> только фиты</label>
+    </div>
+
+    <p class="result-line"></p>
+    <div class="track-list" id="list"></div>
+    <div class="pager">
+      <button class="btn btn-quiet" id="prev" type="button">← Назад</button>
+      <span class="info mono" id="page-info"></span>
+      <button class="btn btn-quiet" id="next" type="button">Вперёд →</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="snap mono">снимок <span data-snap>—</span> · все числа из data.json</span>
+      <div class="links">
+        <a href="src/data/data.json" download>JSON</a>
+        <a href="src/data/collection.csv" download>CSV</a>
+        <a href="./">Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/themes.js" defer></script>
+  <script src="assets/js/tracks.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('src/data/data.json').then(r => r.json()).then(d => {
+        document.querySelectorAll('[data-snap]').forEach(el => el.textContent = d.meta.snapshot);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "emo-music-holic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "parse": "node scripts/parse.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

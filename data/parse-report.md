@@ -1,0 +1,135 @@
+# Отчёт парсера — 2026-12-28
+
+- Треков: 736
+- Любимых исполнителей: 69
+- Записей статистики: 515
+- Альбомов: 33; артистов с альбомами: 21
+- Треков с edit-маркером: 31
+- Оценка длительности: ~27 ч (736 × ~2:10, оценка)
+- Покрытие жанрами top-100 артистов: 475/736 треков (65%)
+
+## Нераспознанные строки треков: 0
+## Нераспознанные строки статистики: 0
+## Дубли треков (обе позиции сохранены, readded): 2
+- Owar1 - Одиночество: поз. 529 и 587
+- MELERY, NLXTN - SAVE ME: поз. 589 и 675
+## Пары оригинал ↔ версия: 5
+- zhanulka - я любя ↔ qwzbtw0 - я любя x hoodtrap (поз. 242 / 248)
+- emosl4t696, QZERX - я ебанутая ↔ emosl4t696, QZERX - я ебанутая (Speed Up) (поз. 249 / 291)
+- cornerprod, мэрли, Spidywebmen - forget - remix ↔ cornerprod, мэрли, Spidywebmen - forget - speed up (поз. 461 / 478)
+- dope17 - одиноко ↔ sqftyboy, WHITEKIDD - одиноко (speed up) (поз. 517 / 546)
+- dancing in slow motion - heads will roll ↔ grindgwap - heads will roll (hoodtrap) (поз. 641 / 551)
+## Алиасы (НЕ сливаются автоматически)
+- Horsehead / Horse Head — same: варианты написания одного артиста; слить только вручную после проверки
+- mapt0v / mapt! — same: варианты написания
+- overtonight / overtonight throwaways — related: основной проект и throwaways-аккаунт
+- itgmqprod / itgmq Hardstyle — related: прод-аккаунт и hardstyle-ветка
+- cupsiziki / CUPSIZE — related: связанный проект, НЕ тот же артист
+- ILY (4/1/0) / ILY (1/1/0) — distinct: две разные записи статистики с одним именем, не объединять
+## В любимых, но без статистики: 3
+- Пошлая Молли
+- Emoslut666
+- h4teboy
+## Артисты треков без записи статистики: 0
+## Курируемые ключи не нашлись в коллекции: 0
+## Топ-100 артистов по трекам (для genres.json)
+- Lil Peep: 38 → emo-trap
+- CUPSIZE: 32 → emo-rap
+- madk1d: 19 → emo-rap
+- 3umph: 16 → emo-rap
+- Кишлак: 13 → emo-rap
+- Owar1: 12 → emo-rap
+- Поларойд: 12 → emo-rap
+- emosl4t696: 9 → hyperpop
+- Lil Tracy: 9 → emo-trap
+- Zqqwer: 8 → hoodtrap
+- кризис.: 8 → emo-rap
+- dope17: 8 → emo-rap
+- Юпи: 7 → emo-rap
+- BLAZER 993: 7 → hoodtrap
+- zhanulka: 7 → emo-rap
+- Hororof: 7 → hoodtrap
+- лиззз: 6 → emo-rap
+- ЛЕСОПОЛОСА: 6 → emo-rap
+- Автостопом по фазе сна: 6 → emo-rap
+- mapt0v: 6 → hoodtrap
+- vivienne: 5 → emo-rap
+- zombiqe: 5 → emo-rap
+- umiso: 5 → emo-rap
+- ethan evans: 5 → emo-rap
+- 2kizz: 5 → emo-rap
+- euro91: 5 → hoodtrap
+- FORTUNA 812: 5 → hoodtrap
+- whitek3d: 5 → hoodtrap
+- whoisnewell: 4 → emo-rap
+- natural selection: 4 → emo-rap
+- ЗоХа: 4 → emo-rap
+- соня лирика: 4 → emo-rap
+- Locked23: 4 → [не размечен]
+- ashleytears: 4 → emo-rap
+- Каремат: 4 → emo-rap
+- паранойя: 4 → [не размечен]
+- leilahimikat: 4 → emo-rap
+- kurokov: 4 → [не размечен]
+- nowayback: 4 → hyperpop
+- Раковая Выхухоль: 3 → emo-rap
+- newWsflp: 3 → [не размечен]
+- nexizes: 3 → emo-rap
+- голодный: 3 → [не размечен]
+- elyaplugg!: 3 → hoodtrap
+- слезы ханой: 3 → emo-rap
+- flovver: 3 → emo-rap
+- LuvFaygo!: 3 → hoodtrap
+- урал гайсин: 3 → emo-rap
+- #вечныйкод: 3 → emo-rap
+- wtwice: 3 → emo-rap
+- qwzbtw0: 3 → hoodtrap
+- QZERX: 3 → hyperpop
+- Sindeiru: 3 → emo-rap
+- Sqwore: 3 → hyperpop
+- тенденция: 3 → emo-rap
+- cornerprod: 3 → hoodtrap
+- tewiq: 3 → [не размечен]
+- overtonight: 3 → emo-rap
+- морали нет: 3 → emo-rap
+- Autopsychological Derealization: 3 → hoodtrap
+- erix: 3 → [не размечен]
+- IVOXYGEN: 3 → other
+- тёмный принц: 3 → emo-rap
+- Crier: 3 → hyperpop
+- Anjee: 3 → hyperpop
+- whylovly: 3 → emo-rap
+- MORGENSHTERN: 3 → phonk-trap
+- volhey: 3 → [не размечен]
+- badCurt: 3 → hoodtrap
+- KRISTIEE: 3 → [не размечен]
+- NLXTN: 3 → hoodtrap
+- uglystephan: 3 → phonk-trap
+- зайчий кайф: 2 → emo-rap
+- dexey!: 2 → emo-rap
+- zxcursed: 2 → phonk-trap
+- numberfriday: 2 → emo-rap
+- happyk1d: 2 → emo-rap
+- Cobwebs: 2 → emo-rap
+- Whyousolonely: 2 → emo-rap
+- cardinparis: 2 → hoodtrap
+- cupsiziki: 2 → emo-rap
+- паничка не уходит: 2 → emo-rap
+- yandme: 2 → emo-rap
+- Простужен: 2 → emo-rap
+- порвал #дизайнер: 2 → emo-rap
+- MIGAS: 2 → [не размечен]
+- layyyo: 2 → [не размечен]
+- yasssenev: 2 → emo-rap
+- satuko: 2 → hyperpop
+- akiko!: 2 → hyperpop
+- fallen777angel: 2 → [не размечен]
+- lafkrat: 2 → [не размечен]
+- WHITEKIDD: 2 → hoodtrap
+- Экзотик: 2 → emo-rap
+- succubus club: 2 → [не размечен]
+- kamitsura?: 2 → [не размечен]
+- gothicadeath: 2 → [не размечен]
+- murasame: 2 → hyperpop
+- DXST: 2 → hoodtrap
+- pyatno: 2 → emo-rap

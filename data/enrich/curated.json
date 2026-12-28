@@ -1,0 +1,217 @@
+{
+  "_note": "Курируемые подборки. Ключ трека = строка как в collection.txt: 'Артист - Название' (делится по ПЕРВОМУ ' - '). Парсер резолвит ключи в позиции; нерезолвленные попадают в отчёт и на сайт отображаются search-ссылками.",
+  "starterPack": [
+    "CUPSIZE - Стенки моего подъезда",
+    "Lil Peep - Star Shopping",
+    "Кишлак - Я диско шар"
+  ],
+  "starterPackBridge": "qwzbtw0 - я любя x hoodtrap",
+  "playlists": [
+    {
+      "name": "если не ответили",
+      "tracks": [
+        "CUPSIZE - привет, если ты мне не ответишь",
+        "Поларойд - Пиши мне",
+        "Palma - переписки",
+        "numberfriday - @отметьменя",
+        "overtonight - right person wrong time"
+      ]
+    },
+    {
+      "name": "если ночь и снег",
+      "tracks": [
+        "LuvFaygo! - Фонари",
+        "yumixx, IZM14 - неон",
+        "рёбра.mp3 - первый снег",
+        "natural selection - метель",
+        "gothicadeath, dope17 - зимний вечер",
+        "MORGENSHTERN - ПУСТОЙ ВОКЗАЛ"
+      ]
+    },
+    {
+      "name": "если хочется орать",
+      "tracks": [
+        "ЛЕСОПОЛОСА - ПОЕДАЮ БЛЯДЕЙ",
+        "БИТЬМРАЗЕЙ - Украшаю",
+        "лиззз - я самый крутой репер в мире",
+        "лиззз - пацанский быдло-реп"
+      ]
+    },
+    {
+      "name": "если котики",
+      "tracks": [
+        "wtwice, lusgardd - Котики",
+        "meowkaxd - Хеллоу китти",
+        "newWsflp - I Love Kittens",
+        "Поларойд - ты любишь гладить котят",
+        "dad sports - dog cuddles",
+        "Cobwebs - кста ты мне нравишься"
+      ]
+    },
+    {
+      "name": "если хочется в 2010",
+      "tracks": [
+        "madk1d - sexyswag2010",
+        "keijo! - onsky!_2010",
+        "Sindeiru - #classic 2020",
+        "zhanulka - кимоно (2021)"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "layer": 5,
+      "name": "ФУНДАМЕНТ",
+      "note": "фонк/дрифт + мейнстрим RU-трэп + TikTok-инди. Нижние слои коллекции — самое старое.",
+      "tracks": [
+        "DVRST - Close Eyes",
+        "INTERWORLD - METAMORPHOSIS",
+        "Surf Curse - Freaks",
+        "girl in red - we fell in love in october",
+        "Heronwater - Симп (Prod. by Heronwater)"
+      ]
+    },
+    {
+      "layer": 4,
+      "name": "КАНОН",
+      "note": "почти сплошной блок Lil Peep (~35 треков подряд) + GothBoiClique. «Археология жанра».",
+      "tracks": [
+        "Lil Peep - Star Shopping",
+        "Lil Peep, Lil Tracy - witchblades",
+        "Lil Peep - Save That Shit",
+        "Lil Peep - come around"
+      ]
+    },
+    {
+      "layer": 3,
+      "name": "АНГЛО-АНДЕГРАУНД + PLUGG",
+      "note": "overtonight, nowayback, wifiskeleton, Rebzyyx; euro91, FORTUNA 812, BLAZER 993. Пик sped-up/nightcore-эдитов.",
+      "tracks": [
+        "overtonight - right person wrong time",
+        "nowayback - high enough",
+        "wifiskeleton, i wanna be a jack-o-lantern - Nope your too late i already died",
+        "Rebzyyx - I'm so crazy for youuu </3",
+        "euro91 - <3 девочка эмо",
+        "FORTUNA 812 - ParisLove"
+      ]
+    },
+    {
+      "layer": 2,
+      "name": "РУССКОЕ EMO-ЯДРО",
+      "note": "CUPSIZE-доминанта, emosl4t696, zhanulka, кризис., Каремат, Поларойд. Много demo, формируются фиты.",
+      "tracks": [
+        "CUPSIZE - Стенки моего подъезда",
+        "zhanulka - я любя",
+        "кризис. - расцелуй меня",
+        "Каремат - Неприятная ситуация",
+        "Поларойд - Пиши мне",
+        "emosl4t696, QZERX - я ебанутая"
+      ]
+    },
+    {
+      "layer": 1,
+      "name": "СВЕЖЕЕ",
+      "note": "Кишлак, лиззз, ЛЕСОПОЛОСА, ЗоХа, Owar1 + соня лирика, семьсот семь, окак. Уход к локальному, рост иронии и абсурда.",
+      "tracks": [
+        "Кишлак - Я диско шар",
+        "ЛЕСОПОЛОСА - ПОЕДАЮ БЛЯДЕЙ",
+        "Owar1, соня лирика - Куда пропала соня?",
+        "семьсот семь - копится",
+        "окак - Бегииии ахахах",
+        "лиззз - пацанский быдло-реп"
+      ]
+    }
+  ],
+  "rotation": {
+    "note": "TikTok-трэп-контур: xxxmanera, Lil Morty ещё НЕ в коллекции. Из MORGENSHTERN взяты только меланхоличные треки — ни одного бэнгера; из Scally Milano — только «Вампир». И в мейнстриме я выбираю грустное.",
+    "tracks": [
+      "MORGENSHTERN - Домой",
+      "MORGENSHTERN - ПУСТОЙ ВОКЗАЛ",
+      "MORGENSHTERN - ПОВОД",
+      "Scally Milano, uglystephan - Вампир"
+    ]
+  },
+  "aesthetics": [
+    {
+      "name": "Подъездная романтика",
+      "note": "лифт, подвал, «мы здесь». Дом вместо города.",
+      "tracks": [
+        "CUPSIZE - Стенки моего подъезда",
+        "7oom1k - Останемся в подъезде",
+        "dope17 - улица дыбенко"
+      ]
+    },
+    {
+      "name": "Интернет-эмо",
+      "note": "никнеймы вместо имён, Discord, демки как факт жизни.",
+      "tracks": [
+        "INSWAG - я не NPC",
+        "erix - Дискордикс",
+        "ashleytears - романтичная демка",
+        "QWY1NX, excm - потерянные файлы"
+      ]
+    },
+    {
+      "name": "Гламурная грязь",
+      "note": "yohji, hysteric glamour, L'OREAL PARIS — ироничный люкс на подъезде.",
+      "tracks": [
+        "ilyhiryu, DJ ZUP RAIii - yohji",
+        "3umph - hysteric glamour",
+        "satuko, шейди, akiko! - кейвин кляйн",
+        "dexey! - L'OREAL PARIS",
+        "whatkid, урал гайсин - луи вивитон"
+      ]
+    },
+    {
+      "name": "Холодный digital",
+      "note": "системные ошибки как настроение: HEART ERROR, нету драйверов, потерянные файлы.",
+      "tracks": [
+        "ANTICXLTXRE - HEART ERROR",
+        "umiso - нету драйверов",
+        "XRUSTALIC - RWGWNWR@T!0N",
+        "QWY1NX, excm - потерянные файлы"
+      ]
+    },
+    {
+      "name": "Ночной город",
+      "note": "фонари, неон, метель, первый снег, вокзал. Основной фон страницы.",
+      "tracks": [
+        "LuvFaygo! - Фонари",
+        "yumixx, IZM14 - неон",
+        "nicebeatzprod., Moriko - над городом нуар",
+        "MORGENSHTERN - ПУСТОЙ ВОКЗАЛ",
+        "рёбра.mp3 - первый снег",
+        "natural selection - метель"
+      ]
+    },
+    {
+      "name": "Японский слой",
+      "note": "вторая культурная ось: jirai kei, канцлерские никнеймы, Цусима.",
+      "tracks": [
+        "Eiby - 私は5時間寝ます",
+        "shadowave - kimi no toriko",
+        "MIGAS - Джирай кей",
+        "auratoshi - Tsushima",
+        "☆NoAki☆ - Whispers"
+      ]
+    },
+    {
+      "name": "Милота",
+      "note": "карточка-противовес: нежность и котики как второй регист того же языка.",
+      "tracks": [
+        "wtwice, lusgardd - Котики",
+        "meowkaxd - Хеллоу китти",
+        "newWsflp - I Love Kittens",
+        "Поларойд - ты любишь гладить котят",
+        "dad sports - dog cuddles"
+      ]
+    }
+  ],
+  "blindCandidates": [
+    "Slowdive",
+    "My Bloody Valentine",
+    "Молчат Дома",
+    "Ploho",
+    "Дурной Вкус"
+  ]
+}

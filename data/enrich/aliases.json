@@ -1,0 +1,11 @@
+{
+  "_note": "Алиасы ведутся вручную. Парсер НИКОГДА не сливает имена автоматически; статус related означает связанный проект, не тот же артист.",
+  "groups": [
+    { "names": ["Horsehead", "Horse Head"], "status": "same", "note": "варианты написания одного артиста; слить только вручную после проверки" },
+    { "names": ["mapt0v", "mapt!"], "status": "same", "note": "варианты написания" },
+    { "names": ["overtonight", "overtonight throwaways"], "status": "related", "note": "основной проект и throwaways-аккаунт" },
+    { "names": ["itgmqprod", "itgmq Hardstyle"], "status": "related", "note": "прод-аккаунт и hardstyle-ветка" },
+    { "names": ["cupsiziki", "CUPSIZE"], "status": "related", "note": "связанный проект, НЕ тот же артист" },
+    { "names": ["ILY (4/1/0)", "ILY (1/1/0)"], "status": "distinct", "note": "две разные записи статистики с одним именем, не объединять" }
+  ]
+}
