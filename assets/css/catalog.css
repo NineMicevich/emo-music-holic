@@ -1,0 +1,131 @@
+/* ============================================================
+   Каталог (tracks.html) — пульт и список треков.
+   Подключается только на странице каталога, после main.css.
+   Дизайн-язык общий с главной: те же палитра, шрифты и карточки.
+   ============================================================ */
+
+/* пульт фильтров — карточка-панель, как jcard на главной */
+.toolbar-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-panel);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 0 0 20px;
+}
+.toolbar-panel .field:first-child { grid-column: 1 / -1; }
+.field { display: grid; gap: 6px; }
+.field label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.result-line {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.result-line .mono { color: var(--text-2); }
+
+/* список — панель с градиентной полосой сверху, как jcard */
+.track-list {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  position: relative;
+}
+.track-list::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.track-row {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 120ms var(--ease);
+}
+.track-row:last-child { border-bottom: 0; }
+/* строка — одна линия: цифра, название с пометками и автор слева, кнопки сервисов справа;
+   всё по вертикали по центру строки */
+.track-main {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 8px;
+  min-height: 56px;
+  transition: background-color 120ms var(--ease);
+}
+.track-main:hover { background: var(--surface-2); }
+.track-pos {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.track-mid { display: flex; flex-direction: column; gap: 4px; justify-content: center; min-width: 0; }
+.track-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.track-title { font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-artists { font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-links { display: flex; gap: 8px; align-items: center; }
+/* кнопки сервисов — тот же язык, что .btn-quiet на главной: прозрачная фон,
+   hairline-рамка, вторичный текст; hover — акцент */
+.svc {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 120ms var(--ease), border-color 120ms var(--ease), background 120ms var(--ease);
+}
+.svc:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+.badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.badge.accent { color: var(--accent); border-color: var(--accent); }
+.badge.fit { color: var(--accent-2); border-color: var(--accent-2); }
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0;
+}
+.pager .info { font-size: 13px; color: var(--muted); }
+.pager .btn { min-height: 40px; }
+.empty { padding: 48px 0; color: var(--muted); font-size: 14px; text-align: center; }
+
+@media (max-width: 480px) {
+  .toolbar-panel { grid-template-columns: 1fr; }
+  .track-main { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px; padding: 12px 4px; }
+  .track-links { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-main, .track-row { transition-duration: 0.01ms; }
+}

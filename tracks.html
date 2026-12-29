@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/catalog.css">
 </head>
 <body>
   <canvas id="ambient" aria-hidden="true"></canvas>
@@ -28,58 +29,68 @@
         <a href="./">Главная</a>
         <a href="./#genres">Жанры</a>
         <a href="./#artists">Артисты</a>
+        <a href="#toolbar">Пульт</a>
+        <span class="ambient-control" aria-label="Ambient-эффект">
+          <span class="seg" role="group" aria-label="Ambient-эффект">
+            <button type="button" data-ambient="snow" aria-pressed="false">снег</button>
+            <button type="button" data-ambient="rain" aria-pressed="false">дождь</button>
+            <button type="button" data-ambient="off" aria-pressed="true">выкл</button>
+          </span>
+        </span>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="catalog-head">
-      <h1>Каталог</h1>
-      <p>Позиция = время: 1 — самое новое, 736 — самое старое. Нажмите на строку — она раскроется; кнопки — поиск трека на сервисах.</p>
-    </div>
+  <main>
+    <section class="section" id="toolbar">
+      <div class="wrap">
+        <div class="section-head">
+          <h2><span class="star">⚸</span>Пульт</h2>
+        </div>
 
-    <div class="toolbar">
-      <div class="field">
-        <label for="q">Поиск</label>
-        <input class="input" id="q" type="search" placeholder="Название или артист" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="artist">Артист</label>
-        <select class="input" id="artist"></select>
-      </div>
-      <div class="field">
-        <label for="genre">Жанр</label>
-        <select class="input" id="genre"></select>
-      </div>
-      <div class="field">
-        <label for="tag">Тема</label>
-        <select class="input" id="tag"></select>
-      </div>
-      <div class="field">
-        <label for="era">Слой эволюции</label>
-        <select class="input" id="era"></select>
-      </div>
-      <div class="field">
-        <label for="sort">Сортировка</label>
-        <select class="input" id="sort">
-          <option value="pos">Позиция = время</option>
-          <option value="artist">Артист</option>
-          <option value="title">Название</option>
-        </select>
-      </div>
-      <div class="tool-toggles" role="group" aria-label="Быстрые фильтры">
-        <button type="button" class="chip-toggle" id="edit" aria-pressed="false">только эдиты</button>
-        <button type="button" class="chip-toggle" id="fit" aria-pressed="false">только фиты</button>
-      </div>
-    </div>
+        <div class="toolbar-panel">
+          <div class="field">
+            <label for="q">Поиск</label>
+            <input class="input" id="q" type="search" placeholder="Название или артист" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="artist">Артист</label>
+            <select class="input" id="artist"></select>
+          </div>
+          <div class="field">
+            <label for="genre">Жанр</label>
+            <select class="input" id="genre"></select>
+          </div>
+          <div class="field">
+            <label for="fit">Фиты</label>
+            <select class="input" id="fit">
+              <option value="">Все треки</option>
+              <option value="1">Только фиты</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="era">Слой эволюции</label>
+            <select class="input" id="era"></select>
+          </div>
+          <div class="field">
+            <label for="sort">Сортировка</label>
+            <select class="input" id="sort">
+              <option value="pos">Позиция = время</option>
+              <option value="artist">Артист</option>
+              <option value="title">Название</option>
+            </select>
+          </div>
+        </div>
 
-    <p class="result-line"></p>
-    <div class="track-list" id="list"></div>
-    <div class="pager">
-      <button class="btn btn-quiet" id="prev" type="button">← Назад</button>
-      <span class="info mono" id="page-info"></span>
-      <button class="btn btn-quiet" id="next" type="button">Вперёд →</button>
-    </div>
+        <p class="result-line"></p>
+        <div class="track-list" id="list"></div>
+        <div class="pager">
+          <button class="btn btn-quiet" id="prev" type="button">← Назад</button>
+          <span class="info mono" id="page-info"></span>
+          <button class="btn btn-quiet" id="next" type="button">Вперёд →</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -93,12 +104,5 @@
   <script src="assets/js/common.js" defer></script>
   <script src="assets/js/themes.js" defer></script>
   <script src="assets/js/tracks.js" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      fetch('src/data/data.json').then(r => r.json()).then(d => {
-        document.querySelectorAll('[data-snap]').forEach(el => el.textContent = d.meta.snapshot);
-      });
-    });
-  </script>
 </body>
 </html>
